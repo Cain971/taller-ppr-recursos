@@ -244,8 +244,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* para lectores de pantalla: presente en el documento, invisible en pantalla */
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
-<style data-bv="nucleo/componentes.css" data-version="1.5.0">
-/* base-visual · núcleo · componentes — v1.5.0 (Etapa 3: los recursos, explorados)
+<style data-bv="nucleo/componentes.css" data-version="1.6.0">
+/* base-visual · núcleo · componentes — v1.6.0 (Etapa 4: lo que pidió el uso)
    Componentes de páginas Y de diapositivas, con una sola definición: los tamaños
    salen de los tokens de contexto (--size-*), que .slide redefine en deck.css
    (revisión del 2026-09-30, D1). Solo leen tokens. Nada baja de 12 px y todo lo
@@ -282,14 +282,20 @@ a:hover { text-decoration-thickness: 2px; }
    v1.5.0 (exploraciones/2026-10-29-recursos/, decisiones de JP del 2026-10-29 y 2026-10-31): la lista de
    control en una hoja (E); el clasificador, una categoría debajo de otra en el celular (C); el contador de
    cada paso en una fila con su botón (C, .puntaje); cada pregunta en su ficha, con el veredicto de la
-   explicación en negrita (E, y C para el alcance: también la pregunta suelta). */
+   explicación en negrita (E, y C para el alcance: también la pregunta suelta).
+   v1.6.0 (revisiones/2026-12-06-diagnostico-claude-ai/contraste.md, R1; lo técnico, sin decisión visual): lo que
+   los productos resolvían cada uno en su <style>. El cuerpo parte una URL larga (la página del CEPLAN); la
+   etiqueta se parte cuando no cabe en su fila (la guía del Triángulo de GEP201) y, dentro del texto corrido, va
+   en línea (el CEPLAN); Copiar, de tres recursos (la revisión con IA de GEP201, las entregas con IA del Taller
+   PpR y la guía «Un asistente de evidencia»). */
 
 /* F1: la cornisa y la tesis (principios/firma.md) */
 .kicker { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-2); }
 .kicker .sub { color: var(--ink); }
 .titulo { font-family: var(--font-display); font-size: var(--size-title); font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; max-width: var(--measure-title); margin: 0 0 var(--space-3); }
 .titulo.xl { font-size: var(--size-title-xl); }
-.cuerpo { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: 0 0 var(--space-4); }
+/* v1.6.0: una URL larga (una lista de fuentes) se parte donde haga falta, en vez de ensanchar la página */
+.cuerpo { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
 /* la lista del cuerpo (v0.7.0; la .lista de la sesión 8 y la .causes de la sesión 7 de GEP201):
    un poco de aire entre ítems y, si hace falta, una nota por ítem, debajo, en gris y al
    tamaño de los metadatos. La numeración es la de base.css (mono, sin punto).
@@ -361,10 +367,13 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    larga de los estados («no cumple», «en riesgo», «pendiente»: 9 letras de mono
    con su espaciado, más el relleno y el borde), con la palabra centrada; en una
    tabla llena su columna, así la columna queda pareja.
-   «En curso» (.sigue) es lo que sigue: el azul, en la palabra y en el borde */
+   «En curso» (.sigue) es lo que sigue: el azul, en la palabra y en el borde.
+   v1.6.0: si no cabe en su fila, se parte (antes, white-space: nowrap: «Mark H. Moore · Harvard Kennedy School» en
+   la cabeza de una página desbordaba 362 px en un celular de 320). Una de hasta 9 letras sigue en una línea: la
+   caja mide eso como mínimo */
 .etiqueta {
   display: inline-flex; align-items: center; justify-content: center; gap: .4em;
-  min-width: calc(9 * (1ch + .06em) + 1.4em + 2px); white-space: nowrap;
+  min-width: calc(9 * (1ch + .06em) + 1.4em + 2px); max-width: 100%; white-space: normal;
   font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: .2em .7em;
 }
@@ -373,6 +382,17 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .etiqueta.critica { color: var(--critical-ink); background: var(--critical-soft); border-color: transparent; }
 .etiqueta.sigue { color: var(--accent-ink); border-color: var(--accent); }
 .tabla td > .etiqueta { display: flex; }
+/* v1.6.0: dentro del texto corrido, en línea: una etiqueta larga («Dato leído en prensa: …») parte línea como el
+   texto, y cada pedazo lleva su caja (box-decoration-break). Sin la caja homogénea: es una palabra de la oración.
+   Con el interlineado de 1,9 de su letra, la caja de un pedazo no toca la del renglón de al lado, y la línea que
+   lleva una etiqueta crece poco: en la página, menos de 1 px (25,7 frente a 24,8; con la caja de antes, 27,3); en la
+   diapositiva, unos 2 (29,2 frente a 26,9 en la escala de sala). Medido el 2026-12-06 (auditoria/pruebas/recurso.py);
+   se probó antes en la página del CEPLAN.
+   <p class="cuerpo">… <span class="etiqueta alerta">Cuidado</span> al decirlo …</p> */
+:is(.cuerpo, .entrada, .retro, .lectura, .razones, .cifra-nota) .etiqueta {
+  display: inline; line-height: 1.9; margin-inline: .15em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 /* fichas en paralelo (dimensión 4): un veredicto, una cita frente a otra. El grupo pone
    --n columnas del mismo ancho (por defecto 2) y cada ficha ocupa --filas filas con
@@ -607,6 +627,28 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 @media (min-width: 75rem) {
   .lista-control .criterio { font-size: .9em; }
 }
+
+/* copiar (v1.6.0; tres recursos la tenían, cada uno con su copia local: la revisión con IA de GEP201, las entregas
+   con IA del Taller PpR y la guía «Un asistente de evidencia»): quien la usa copia un texto para pegarlo en otra
+   herramienta (un prompt, una plantilla de bitácora). Un rótulo opcional (.kicker), el texto en un <pre> en mono con
+   el fondo y el borde de la ficha, el botón secundario y lo que pasó («Copiado»), que también lo oye un lector de
+   pantalla. Un párrafo por renglón: pre-wrap lo parte al ancho de la pantalla (un texto partido a mano a unos 76
+   caracteres se corta a la mitad de cada línea en el celular). nucleo/pagina.js copia el <pre> cuyo id dice
+   data-copiar; si el navegador no deja, lo selecciona y lo dice. Sin JS, el texto se ve y se selecciona a mano.
+   <div class="copiar">
+     <p class="kicker">El prompt</p>
+     <pre id="pedido">…</pre>
+     <button class="boton secundario" type="button" data-copiar="pedido">Copiar el pedido</button>
+     <span class="hecho" aria-live="polite"></span>
+   </div> */
+.copiar { display: grid; gap: var(--space-3); justify-items: start; max-width: 46rem; }
+.copiar > .kicker { margin: 0; }
+.copiar pre {
+  width: 100%; margin: 0; padding: var(--space-3) var(--space-4); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-mono); font-size: var(--size-meta); line-height: var(--leading);
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+}
+.copiar .hecho { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
 
 /* tabla: filetes finos, cabeceras en mono, cifras alineadas */
 .tabla-contenedor { overflow-x: auto; }
@@ -905,8 +947,8 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   .red > .leyenda { grid-column: 1 / -1; grid-row: auto; margin-top: .4em; }
 }
 </style>
-<style data-bv="nucleo/pagina.css" data-version="1.5.0">
-/* base-visual · núcleo · página — v1.5.0 (Etapa 3: el ancho en la computadora, elegido por JP)
+<style data-bv="nucleo/pagina.css" data-version="1.6.0">
+/* base-visual · núcleo · página — v1.6.0 (Etapa 4: lo que pidió el uso)
    El marco de una página, como deck.css lo es de un deck: lo que comparten los recursos de clase y las
    apps (skill recurso-interactivo). Sale de lo que ya existía, sin decisión visual nueva:
    - la cabeza, el filete de tinta de cada sección y el índice en mono, de la página del plan
@@ -924,6 +966,10 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    cabecera de esquina a esquina y las pestañas, el cuerpo y el contenido de la barra de acción en la
    columna. Debajo de 1200 px (el celular, la tablet, una ventana más chica), lo de siempre. El índice fijo
    mide 104 px más 44 por enlace: con los 9 de techo de la skill, unos 540 de los 697 de alto de la laptop.
+   v1.6.0 (lo técnico del diagnóstico de claude.ai, 2026-12-06; lo resolvían la página del CEPLAN y una entrega del
+   Taller PpR en su <style>): lo ancho ya no ensancha la página. Un hijo de la grilla de la página, de la cabeza, de
+   una sección o de la app puede encogerse (min-width: 0): una tabla ancha se desplaza en su .tabla-contenedor; y
+   las referencias parten sus URL largas.
 
    Un recurso:
    <header class="pagina-barra"><a href="…">Volver a GEP201</a><button id="theme-btn" class="boton secundario" type="button">Tema</button></header>
@@ -958,6 +1004,10 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 
 .pagina { display: grid; gap: var(--space-7); padding-block: var(--space-6) var(--space-8); }
 .pagina > * { margin: 0; }
+/* v1.6.0: sin esto, el hijo de una grilla toma como ancho mínimo el de su contenido: una .tabla ancha dentro de su
+   .tabla-contenedor ensanchaba la página (80 px de desborde en el celular, en la página del CEPLAN) en vez de
+   desplazarse dentro del contenedor */
+.pagina > *, .cabeza > *, .seccion > *, .app > *, .app-cuerpo > [role="tabpanel"] > * { min-width: 0; }
 .pagina .kicker { max-width: none; }
 
 /* la cabeza: la cornisa dice dónde está la página (F1); el título, lo que se va a poder hacer o la tesis */
@@ -975,8 +1025,9 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .seccion > * { margin: 0; }
 .seccion > .kicker { margin-bottom: calc(-1 * var(--space-2)); }
 .seccion > .titulo { font-size: var(--step-2); }
-/* las referencias del final van además de la fuente junto a cada bloque (F2), nunca en su lugar */
-.referencias :is(ol, ul) { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; font-size: var(--size-meta); color: var(--ink-soft); }
+/* las referencias del final van además de la fuente junto a cada bloque (F2), nunca en su lugar. v1.6.0: una URL
+   larga se parte donde haga falta (en el celular ensanchaba la página: 397 px en 390, en una entrega del Taller PpR) */
+.referencias :is(ol, ul) { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; font-size: var(--size-meta); color: var(--ink-soft); overflow-wrap: anywhere; }
 
 .pagina-pie { padding-bottom: var(--space-6); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
 
@@ -1051,7 +1102,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   <header class="cabeza">
     <p class="kicker">Taller PpR <span class="sub">· Sesión 2 · Entrega 1</span></p>
     <h1 class="titulo">La IA busca y ordena; ustedes deciden</h1>
-    <p class="entrada">Cuatro prompts para la Entrega 1, uno por sección, y la lógica con que están hechos, para que puedan escribir los suyos. Lectura: unos 20 minutos; los prompts se usan durante el trabajo.</p>
+    <p class="entrada">Cuatro prompts para la Entrega 1, uno por sección, y la lógica con que están hechos, para que puedan escribir los suyos. Los prompts se usan durante el trabajo.</p>
     <nav class="anclas" aria-label="En esta página"><a href="#paso-1">1 · Reglas</a><a href="#paso-2">2 · El prompt</a><a href="#paso-3">3 · El mapa</a><a href="#paso-4">4 · Condición</a><a href="#paso-5">5 · Cadena</a><a href="#paso-6">6 · Supuesto</a><a href="#paso-7">7 · Pregunta</a><a href="#paso-8">8 · Entregar</a><a href="#referencias">Referencias</a></nav>
   </header>
 
@@ -1380,8 +1431,8 @@ Al final: ¿alguien que lea solo nuestra pregunta podría adivinar nuestra condi
   </section>
 </main>
 <footer class="pagina-pie">Taller PpR · Sesión 2 · Entrega 1 · Edición 2026-11 · 14 de noviembre de 2026</footer>
-<script data-bv="nucleo/pagina.js" data-version="1.4.0">
-/* base-visual · núcleo · página (JS) — v1.4.0 (Etapa 3: el marco de un recurso y de una app)
+<script data-bv="nucleo/pagina.js" data-version="1.6.0">
+/* base-visual · núcleo · página (JS) — v1.6.0 (Etapa 4: suma Copiar; v1.4.0, el marco de un recurso y de una app)
    Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
    nada si su pieza no está, y sin JS todo se ve y se usa igual (solo no se guarda nada):
    - el botón «Tema» (#theme-btn): claro por defecto y el oscuro si la persona lo elige, recordado con la
@@ -1390,7 +1441,10 @@ Al final: ¿alguien que lea solo nuestra pregunta podría adivinar nuestra condi
      data-lista (único en la página), cuenta el avance en [data-avance] y --hecho, y lo desmarca todo con
      un botón [data-desmarcar] (no data-reiniciar: ese es el de la pregunta);
    - las pestañas de una app ([role="tablist"] con [role="tab"][aria-controls]): muestran el panel de la
-     elegida y ocultan los demás (sin JS se ven todos). */
+     elegida y ocultan los demás (sin JS se ven todos);
+   - (v1.6.0) copiar (.copiar con un botón [data-copiar], el id de su <pre>): copia el texto al portapapeles y lo
+     dice en .hecho («Copiado»); si el navegador no deja, lo selecciona y lo dice. Antes, cada recurso traía este
+     script en su plantilla. */
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -1469,6 +1523,24 @@ Al final: ¿alguien que lea solo nuestra pregunta podría adivinar nuestra condi
     });
     var elegida = pestanas.filter(function (p) { return p.getAttribute('aria-selected') === 'true'; })[0] || pestanas[0];
     if (elegida) elegir(elegida);
+  });
+
+  // copiar
+  todos('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.getAttribute('data-copiar'));
+      if (!pre) return;
+      var hecho = b.parentNode.querySelector('.hecho');
+      function dijo(t) { if (hecho) hecho.textContent = t; }
+      function seleccionar() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        dijo('Seleccionado: cópialo con Ctrl+C');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { dijo('Copiado'); }, seleccionar);
+      } else { seleccionar(); }
+    });
   });
 })();
 </script>
