@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style data-bv="nucleo/tokens.css" data-version="1.3.0">
-/* base-visual · núcleo · tokens — v1.3.0 (sin cambio de valores: el ritmo de la escala de sala, en un comentario)
+<style data-bv="nucleo/tokens.css" data-version="1.8.0">
+/* base-visual · núcleo · tokens — v1.8.0 (los datos y su cambio; los demás valores, sin cambios desde la v0.7.0)
    El contrato: los componentes y el motor SOLO leen estas variables (PLAN §2.3).
    Cada identidad (identidades/*.css) redefine los colores, las fuentes, el radio
    y la sombra; la escala de texto, espacio y movimiento es común.
@@ -63,7 +63,11 @@
    v1.0.0 (formalizar): el contrato queda congelado en nucleo/contrato.json, que lista cada token en su grupo
    (identidad, común, opcionales, marco, parámetros del autor e internas). Desde aquí, en 1.x esas listas solo
    crecen: quitar o renombrar un token es de la 2.0. Sus valores sí se pueden afinar. Este archivo no cambia
-   de valores respecto de la v0.7.0. `python herramientas/ensamblar.py contrato` lo comprueba. */
+   de valores respecto de la v0.7.0. `python herramientas/ensamblar.py contrato` lo comprueba.
+   v1.8.0 (exploraciones/2026-12-22-plan-24-horas/): los gráficos que cambian (graficos.css, grafico.js). --data-focus es
+   «mira esto» y --data-rest, lo demás; con varias series, --data-1 a --data-5 en ese orden, y el color sigue a la entidad,
+   no a su puesto; una cantidad, --ramp-1 (poco) a --ramp-5 (mucho). --motion-dur es un cambio simple y
+   --motion-dur-long, una metamorfosis. */
 :root {
   /* color */
   --paper: #FAFAF8;        /* fondo de la página */
@@ -119,13 +123,19 @@
   --dur-1: 150ms;
   --dur-2: 300ms;
   --ease-out: cubic-bezier(.2, .7, .2, 1);
+
+  /* los datos y su cambio (v1.8.0): respaldo neutro; cada identidad trae los suyos */
+  --data-1: #1F4E79;  --data-2: #D65C88;  --data-3: #1899C5;  --data-4: #844420;  --data-5: #548C03;
+  --data-focus: #1F4E79;  --data-rest: #878C94;  --data-grid: #D9DCDF;  --data-stroke: transparent;  --data-stroke-width: 0;
+  --ramp-1: #E3ECF5;  --ramp-2: #A9C4DE;  --ramp-3: #5F8FBA;  --ramp-4: #1F4E79;  --ramp-5: #0B2C49;
+  --motion-dur: 420ms;  --motion-dur-long: 1100ms;  --motion-ease: cubic-bezier(.2, .7, .2, 1);
 }
 @media (prefers-reduced-motion: reduce) {
   :root { --dur-1: 0ms; --dur-2: 0ms; }
 }
 </style>
-<style data-bv="identidades/grilla-modular.css" data-version="1.0.0">
-/* base-visual · identidad · Grilla modular — v1.0.0 (la 1.0; sin cambios desde la v0.4.0)
+<style data-bv="identidades/grilla-modular.css" data-version="1.8.0">
+/* base-visual · identidad · Grilla modular — v1.8.0 (los colores de los datos y el ritmo de un cambio; antes: la señal de la clase; los demás colores, sin cambios desde la v0.4.0)
    Fuente: decks de la Unidad III de GEP201 (tokens de diapositiva --s*) y app de
    evaluación (mismos valores). Exploración: exploraciones/2026-09-22-direcciones-suizas/.
    Un solo rojo, racionado: significa "mira esto", no "malo" (ficha del 2026-09-22;
@@ -162,7 +172,18 @@
      (--good-ink, a 7:1 sobre la diapositiva, el papel y su fondo) y su fondo
      (--good-soft). El amarillo pleno no llega a 3:1 sobre el papel: en un gráfico
      va con borde o etiqueta.
-   - Papel, tinta, el gris único, filetes y marcas: sin cambios. */
+   - Papel, tinta, el gris único, filetes y marcas: sin cambios.
+   v1.7.0 (exploraciones/2026-12-17-senal-grilla/, decisión de JP del 2026-12-17): la señal de la clase («invita», la
+   firma) es la C, el fondo en el acento: la diapositiva donde participa la clase pasa al azul ultramar con la letra
+   blanca (7,66:1), y adentro el gris y el acento también son blancos (a 7:1 no cabe otro tono sobre ese azul). Es la
+   misma de día y de noche, como la de la revista (la I; la K, donde la señal cambiaba de un tema a otro, se descartó).
+   Por eso los --turn-* van en este bloque y el oscuro no los cambia: en oscuro, el respaldo del núcleo tomaría el acento
+   del oscuro (#5B85F2), sobre el que ninguna tinta llega a 7:1 (el negro puro, 6,08:1). Las etiquetas de estado,
+   adentro de la señal, van en una caja --on-accent (componentes.css).
+   v1.8.0 (el plan de 24 horas, 2026-12-22): los colores de los datos (--data-1 a --data-5, en orden fijo; el foco, lo demás y
+   la cuadrícula), la rampa de una cantidad (--ramp-1 a --ramp-5) y el ritmo de un cambio (--motion-*). La primera serie es
+   el acento; las otras cuatro salen de una búsqueda que separa todos los pares, también con daltonismo
+   (exploraciones/2026-12-22-plan-24-horas/fuente/color/paletas.md). */
 [data-identidad="grilla-modular"] {
   --paper: #F7F5F0;  --surface: #FAFAF8;
   --ink: #0A0A08;  --ink-soft: #3F3D37;  --ink-faint: #3F3D37;
@@ -176,6 +197,12 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --radius: 0px;
   --shadow: none;
+  --turn-paper: #2B4CAD;  --turn-ink: #FFFFFF;  --turn-ink-soft: #FFFFFF;  --turn-accent: #FFFFFF;
+  /* los datos (v1.8.0) */
+  --data-1: var(--accent);  --data-2: #D65C88;  --data-3: #1899C5;  --data-4: #844420;  --data-5: #548C03;
+  --data-focus: var(--accent);  --data-rest: #8C897F;  --data-grid: #D8D5C9;  --data-stroke: transparent;  --data-stroke-width: 0;
+  --ramp-1: #DCE4F7;  --ramp-2: #A9BBE8;  --ramp-3: #6F8AD1;  --ramp-4: var(--accent);  --ramp-5: #14275F;
+  --motion-dur: 420ms;  --motion-dur-long: 1100ms;  --motion-ease: cubic-bezier(.2, .7, .2, 1);
 }
 [data-identidad="grilla-modular"][data-theme="dark"] {
   --paper: #16140F;  --surface: #1E1B15;
@@ -185,6 +212,9 @@
   --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
   --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
   --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+  --data-1: var(--accent);  --data-2: #CF81AA;  --data-3: #048675;  --data-4: #B25417;  --data-5: #A7A324;
+  --data-focus: var(--accent);  --data-rest: #726A59;  --data-grid: #332E24;
+  --ramp-1: #232D45;  --ramp-2: #34477F;  --ramp-3: #4766BD;  --ramp-4: var(--accent);  --ramp-5: #A9C0FB;
 }
 @media (prefers-color-scheme: dark) {
   [data-identidad="grilla-modular"]:not([data-theme="light"]) {
@@ -195,11 +225,14 @@
     --good: #00D095;  --good-ink: #65D1A4;  --good-soft: #173629;
     --warn: #FCC100;  --warn-ink: #DDB659;  --warn-soft: #392D12;
     --critical: #F06050;  --critical-ink: #FDA295;  --critical-soft: #432622;
+    --data-1: var(--accent);  --data-2: #CF81AA;  --data-3: #048675;  --data-4: #B25417;  --data-5: #A7A324;
+    --data-focus: var(--accent);  --data-rest: #726A59;  --data-grid: #332E24;
+    --ramp-1: #232D45;  --ramp-2: #34477F;  --ramp-3: #4766BD;  --ramp-4: var(--accent);  --ramp-5: #A9C0FB;
   }
 }
 </style>
-<style data-bv="nucleo/base.css" data-version="1.0.0">
-/* base-visual · núcleo · base — v1.0.0 (la 1.0; sin cambios desde la v0.2.0)
+<style data-bv="nucleo/base.css" data-version="1.7.0">
+/* base-visual · núcleo · base — v1.7.0 (la voz del aparato; lo demás, sin cambios desde la v0.2.0)
    Lo mínimo común a todo producto: documento, texto, enlaces, foco y movimiento.
    Solo lee tokens. Recoge lo aprendido al corregir docencia (2026-09-30): enlaces
    subrayados, foco visible, movimiento reducido y contenido visible sin JS.
@@ -212,8 +245,15 @@
    v0.2.0 (dimensión 1): la numeración de las listas va en mono, al tamaño de los
    metadatos (--size-meta) y sin punto: marca la estructura sin competir con el
    texto (F3; decisión de JP, 2026-10-01). Sin ceros a la izquierda: esos quedan
-   para secuencias reales, como la agenda y el pie («06 / 23»). */
+   para secuencias reales, como la agenda y el pie («06 / 23»).
+   v1.7.0 (paso 7 de los estilos distintos, la firma: «ubica»): la voz del aparato es de
+   cada identidad, --font-apparatus (opcional; si no la define, su mono). La numeración la
+   lee; code, kbd y samp siguen en la mono, que es la del código. Una identidad anidada
+   (un panel de la galería) no hereda la voz de la página que la contiene. */
 *, *::before, *::after { box-sizing: border-box; }
+/* la voz del aparato (1.7.0): opcional de la identidad; las piezas la leen con la mono de respaldo. Una identidad
+   anidada empieza sin ella (especificidad cero: la de la identidad, si la define, gana) */
+:where([data-identidad]) { --font-apparatus: initial; }
 html {
   -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   font-family: var(--font-text); color: var(--ink); background: var(--paper);
@@ -224,7 +264,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--leading-ti
 p { margin: 0 0 var(--space-4); max-width: var(--measure); }
 img, svg, video { max-width: 100%; height: auto; }
 code, kbd, samp { font-family: var(--font-mono); font-size: max(12px, .92em); }
-li::marker { font-family: var(--font-mono); color: var(--ink-soft); }
+li::marker { font-family: var(--font-apparatus, var(--font-mono)); color: var(--ink-soft); }
 @counter-style bv-numero { system: extends decimal; suffix: "\2002"; }  /* «1 », sin punto */
 ol { list-style-type: bv-numero; }
 ol > li::marker { font-size: var(--size-meta); }
@@ -235,16 +275,17 @@ a { color: var(--accent-ink); text-decoration: underline; text-decoration-thickn
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* movimiento reducido: sin animaciones ni desplazamiento suave */
+/* movimiento reducido: sin animaciones ni desplazamiento suave. (v1.8.0) Las transiciones, fuera del todo: con una de .01 ms,
+   lo que se mide justo después de un cambio (un rótulo, el fondo al pasar al tema oscuro) todavía es lo de antes */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; scroll-behavior: auto !important; }
 }
 
 /* para lectores de pantalla: presente en el documento, invisible en pantalla */
 .visualmente-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
-<style data-bv="nucleo/componentes.css" data-version="1.4.0">
-/* base-visual · núcleo · componentes — v1.4.0 (Etapa 3: la lista de control, para los recursos)
+<style data-bv="nucleo/componentes.css" data-version="1.7.0">
+/* base-visual · núcleo · componentes — v1.7.0 (la señal de la clase)
    Componentes de páginas Y de diapositivas, con una sola definición: los tamaños
    salen de los tokens de contexto (--size-*), que .slide redefine en deck.css
    (revisión del 2026-09-30, D1). Solo leen tokens. Nada baja de 12 px y todo lo
@@ -277,14 +318,31 @@ a:hover { text-decoration-thickness: 2px; }
    v1.3.0 (exploraciones/2026-10-18-lista-con-nota/): la agenda como el índice de un libro (decisión de
    JP del 2026-10-18) y la lista de la diapositiva en el eje (el número cuelga en el margen).
    v1.4.0 (revisiones/2026-10-24-recursos-y-apps/): la lista de control de los recursos, compuesta con lo
-   que ya había (el marco de la página está en pagina.css). */
+   que ya había (el marco de la página está en pagina.css).
+   v1.5.0 (exploraciones/2026-10-29-recursos/, decisiones de JP del 2026-10-29 y 2026-10-31): la lista de
+   control en una hoja (E); el clasificador, una categoría debajo de otra en el celular (C); el contador de
+   cada paso en una fila con su botón (C, .puntaje); cada pregunta en su ficha, con el veredicto de la
+   explicación en negrita (E, y C para el alcance: también la pregunta suelta).
+   v1.6.0 (revisiones/2026-12-06-diagnostico-claude-ai/contraste.md, R1; lo técnico, sin decisión visual): lo que
+   los productos resolvían cada uno en su <style>. El cuerpo parte una URL larga (la página del CEPLAN); la
+   etiqueta se parte cuando no cabe en su fila (la guía del Triángulo de GEP201) y, dentro del texto corrido, va
+   en línea (el CEPLAN); Copiar, de tres recursos (la revisión con IA de GEP201, las entregas con IA del Taller
+   PpR y la guía «Un asistente de evidencia»).
+   v1.7.0 (exploraciones/2026-11-01-estilos-distintos/propuesta-paso-7-2026-12-14.md, aprobada por JP el 2026-12-14):
+   la señal de la clase, .clase, el compromiso «invita» de la firma (principios/firma.md). Con la señal de la Grilla
+   (exploraciones/2026-12-17-senal-grilla/, decisión de JP del 2026-12-17), las etiquetas que dicen algo van adentro en
+   una caja --on-accent, y la ficha .fondo vuelve a ser una ficha. La voz del aparato (el compromiso «ubica»): las
+   piezas que ordenan (la cornisa, el folio, la fuente, las etiquetas, los encabezados de tabla, los ejes y los
+   valores) leen --font-apparatus, con la mono de respaldo: la Grilla, Cuentas Claras y Muévete no cambian, y la
+   revista las lleva en su grotesca. */
 
 /* F1: la cornisa y la tesis (principios/firma.md) */
-.kicker { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-2); }
+.kicker { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-2); }
 .kicker .sub { color: var(--ink); }
 .titulo { font-family: var(--font-display); font-size: var(--size-title); font-weight: 700; line-height: var(--leading-tight); text-wrap: balance; max-width: var(--measure-title); margin: 0 0 var(--space-3); }
 .titulo.xl { font-size: var(--size-title-xl); }
-.cuerpo { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: 0 0 var(--space-4); }
+/* v1.6.0: una URL larga (una lista de fuentes) se parte donde haga falta, en vez de ensanchar la página */
+.cuerpo { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); margin: 0 0 var(--space-4); overflow-wrap: anywhere; }
 /* la lista del cuerpo (v0.7.0; la .lista de la sesión 8 y la .causes de la sesión 7 de GEP201):
    un poco de aire entre ítems y, si hace falta, una nota por ítem, debajo, en gris y al
    tamaño de los metadatos. La numeración es la de base.css (mono, sin punto).
@@ -313,10 +371,20 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .indice .fila { display: flex; align-items: baseline; gap: .5em; }
 .indice .que { min-width: 0; }
 .indice .guia { flex: 1 1 2em; min-width: 2em; border-bottom: 2px dotted var(--mark); }
-.indice .folio { flex: none; font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 400; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.indice .folio { flex: none; font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 400; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 @media (max-width: 720px) {
   .indice .guia { display: none; }
   .indice .folio { margin-left: auto; }
+}
+/* v1.7.0: «Participan ustedes» (Invita, principios/firma.md). La parte de la agenda donde participa la clase lo anuncia
+   con los colores de su señal, como el sumario de la revista: una etiqueta en la voz del aparato, con el fondo y la
+   tinta de .clase (--turno-fondo y --turno-tinta, abajo). La pone `ensamblar.py numerar` en cada parte con una
+   diapositiva .clase, al final de su .que (la revista y el neobrutalismo la ponen en su .nombre, con su CSS).
+   <span class="que">Del dato a la causa<span class="participa">Participan ustedes</span></span> */
+.indice .participa {
+  display: inline-block; margin-left: .75em; padding: .2em .7em; vertical-align: .15em; white-space: nowrap;
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--turno-tinta); background: var(--turno-fondo); border-radius: var(--radius);
 }
 
 /* «mira esto» dentro del texto (v0.7.0; el .hl de la sesión 7 y la .pregunta de la sesión 8):
@@ -331,7 +399,39 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 
 /* F2: fuente visible donde está el dato. Sin filete (provisional: el filete
    dentro de una tarjeta hacía doble línea con su borde, gusto 2) */
-.fuente { font-family: var(--font-mono); font-size: var(--size-meta); line-height: var(--leading); color: var(--ink-faint); max-width: 90ch; margin: var(--space-4) 0 0; }
+.fuente { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); line-height: var(--leading); color: var(--ink-faint); max-width: 90ch; margin: var(--space-4) 0 0; }
+
+/* «invita»: la señal de la clase (v1.7.0; la firma, principios/firma.md). Donde participa la clase (una pregunta, una
+   predicción, una actividad, un debate), la diapositiva, la vista o la sección cambia de fondo: se ve desde la última
+   fila que ahora le toca a ella. <section class="slide clase">…</section>, <section class="vista clase">…</section>.
+   Los colores los da la identidad con cuatro tokens opcionales: --turn-paper (el fondo), --turn-ink (la tinta),
+   --turn-ink-soft (el gris) y --turn-accent (el acento). Si no los define, la señal es su acento con --on-accent
+   encima (el par del botón, que ya pasa el contraste del texto). Adentro, los componentes no cambian: leen los mismos
+   tokens, que aquí valen los de la señal (la ficha, el borde, la cornisa, la fuente). Lo que no es de la señal se
+   queda como estaba: la letra de las etiquetas de estado y el QR. La etiqueta que dice algo (un estado o «en curso»)
+   va en una caja del color que la identidad pone sobre su acento (--on-accent: el blanco en claro, el papel oscuro en
+   oscuro), con la letra en su tinta (abajo, con .etiqueta).
+   Los colores se toman donde se elige la identidad y el tema (--turno-*), para que el respaldo lea el acento de la
+   identidad y no el de la señal (en la misma .clase serían un ciclo: por eso el :not).
+   Solo en una diapositiva, una vista o una sección (la de pagina.css): «clase» es una palabra común, y el calendario
+   del sitio de GEP201 ya marca así los días de clase (li.dia.clase), que no deben cambiar de color.
+   Una identidad anidada (los paneles de la galería, un comparador) no hereda la señal de la de afuera: sus --turn-*
+   arrancan vacíos (:where, que no le gana al archivo de la identidad) y rige el respaldo si ella no los define. */
+:where([data-identidad]) { --turn-paper: initial; --turn-ink: initial; --turn-ink-soft: initial; --turn-accent: initial; }
+:is(:root, [data-identidad], [data-theme]):not(.clase) {
+  --turno-fondo: var(--turn-paper, var(--accent));
+  --turno-tinta: var(--turn-ink, var(--on-accent));
+  --turno-gris: var(--turn-ink-soft, var(--turno-tinta));
+  --turno-acento: var(--turn-accent, var(--turno-tinta));
+  --turno-caja: var(--on-accent);  --turno-sigue: var(--accent-ink);
+}
+:is(.slide, .vista, .seccion).clase {
+  --paper: var(--turno-fondo);  --surface: var(--turno-fondo);  --accent-soft: var(--turno-fondo);
+  --ink: var(--turno-tinta);  --ink-soft: var(--turno-gris);  --ink-faint: var(--turno-gris);
+  --line: var(--turno-gris);  --mark: var(--turno-gris);
+  --accent: var(--turno-acento);  --accent-ink: var(--turno-acento);  --on-accent: var(--turno-fondo);
+  background: var(--paper); color: var(--ink);
+}
 
 /* tarjeta = la ficha (dimensión 4, 2026-10-11): fondo --surface y borde de 1 px. En la
    Grilla, que no lleva sombra ni esquinas redondeadas, es una ficha rectangular. El
@@ -356,18 +456,41 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    larga de los estados («no cumple», «en riesgo», «pendiente»: 9 letras de mono
    con su espaciado, más el relleno y el borde), con la palabra centrada; en una
    tabla llena su columna, así la columna queda pareja.
-   «En curso» (.sigue) es lo que sigue: el azul, en la palabra y en el borde */
+   «En curso» (.sigue) es lo que sigue: el azul, en la palabra y en el borde.
+   v1.6.0: si no cabe en su fila, se parte (antes, white-space: nowrap: «Mark H. Moore · Harvard Kennedy School» en
+   la cabeza de una página desbordaba 362 px en un celular de 320). Una de hasta 9 letras sigue en una línea: la
+   caja mide eso como mínimo */
 .etiqueta {
   display: inline-flex; align-items: center; justify-content: center; gap: .4em;
-  min-width: calc(9 * (1ch + .06em) + 1.4em + 2px); white-space: nowrap;
-  font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase;
+  min-width: calc(9 * (1ch + .06em) + 1.4em + 2px); max-width: 100%; white-space: normal;
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-soft); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: .2em .7em;
 }
 .etiqueta.buena { color: var(--good-ink); background: var(--good-soft); border-color: transparent; }
 .etiqueta.alerta { color: var(--warn-ink); background: var(--warn-soft); border-color: transparent; }
 .etiqueta.critica { color: var(--critical-ink); background: var(--critical-soft); border-color: transparent; }
 .etiqueta.sigue { color: var(--accent-ink); border-color: var(--accent); }
+/* v1.7.0: dentro de la señal de la clase (exploraciones/2026-12-17-senal-grilla/, «La decisión»). Sobre el fondo de la
+   señal, el fondo suave de siempre era el único color pastel de la diapositiva y no armaba con ella (JP, en la Grilla);
+   una caja verde oscuro con letra blanca casi no se distinguía del ultramar (1,07:1). La caja va en --on-accent: en
+   claro, el blanco que ya es el color de lo demás en la señal; en oscuro, el papel oscuro. La letra sigue en la tinta
+   del estado, que llega a 7:1 sobre esa caja (contraste.py), y el color del estado queda en la palabra. «En curso»,
+   que solo tiene borde del acento, adentro sería igual a la neutra: lleva la misma caja, con la letra en el acento de
+   la identidad. La neutra se queda como está: la tinta de la señal y su borde */
+:is(.slide, .vista, .seccion).clase .etiqueta:is(.buena, .alerta, .critica, .sigue) { background: var(--turno-caja); }
+:is(.slide, .vista, .seccion).clase .etiqueta.sigue { color: var(--turno-sigue); }
 .tabla td > .etiqueta { display: flex; }
+/* v1.6.0: dentro del texto corrido, en línea: una etiqueta larga («Dato leído en prensa: …») parte línea como el
+   texto, y cada pedazo lleva su caja (box-decoration-break). Sin la caja homogénea: es una palabra de la oración.
+   Con el interlineado de 1,9 de su letra, la caja de un pedazo no toca la del renglón de al lado, y la línea que
+   lleva una etiqueta crece poco: en la página, menos de 1 px (25,7 frente a 24,8; con la caja de antes, 27,3); en la
+   diapositiva, unos 2 (29,2 frente a 26,9 en la escala de sala). Medido el 2026-12-06 (auditoria/pruebas/recurso.py);
+   se probó antes en la página del CEPLAN.
+   <p class="cuerpo">… <span class="etiqueta alerta">Cuidado</span> al decirlo …</p> */
+:is(.cuerpo, .entrada, .retro, .lectura, .razones, .cifra-nota) .etiqueta {
+  display: inline; line-height: 1.9; margin-inline: .15em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
 
 /* fichas en paralelo (dimensión 4): un veredicto, una cita frente a otra. El grupo pone
    --n columnas del mismo ancho (por defecto 2) y cada ficha ocupa --filas filas con
@@ -433,6 +556,25 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .tarjetas.alternativas .valor { font-size: var(--size-title-xl); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .tarjetas.alternativas .etiqueta { justify-self: start; }
 
+/* las cifras en fila (v1.6.0; C de la exploración del 2026-12-06, elegida por JP el 2026-12-10:
+   exploraciones/2026-12-06-cifras-cuadrante-tabla/): varias cifras que se leen juntas, una ficha por
+   cifra, con su rótulo, el número y una nota. Al proyectar, el número va al tamaño del valor de una
+   predicción (.alternativas .valor, --size-title-xl), así una predicción de cifras («?» en cada ficha,
+   con esta misma pieza) y su respuesta son la misma figura en el mismo lugar; con cinco o más en fila,
+   baja solo hasta que «35,5 %» quepa en su ficha (la cuenta usa el ancho de la diapositiva, 100cqw, sus
+   márgenes, el canal y el relleno). En una página, a 1,6 del cuerpo. En el celular, de dos en dos.
+   Una cifra más larga que «35,5 %» («+5 270 %») pide menos fichas por fila: lo dice la skill.
+   Antes, regla local en cuatro productos (mef-top-down y GEP201): al actualizarse, la borran.
+   <div class="tarjetas cifras-fila" style="--n: 4; --filas: 3">
+     <div class="tarjeta"><p class="kicker">Gasolina</p><p class="valor">+3&nbsp;040&nbsp;%</p><p>Se multiplicó por 31</p></div>…
+   </div> */
+.tarjetas.cifras-fila .valor { font-size: calc(var(--size-body) * 1.6); font-weight: 800; line-height: 1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.tarjetas.cifras-fila > .tarjeta > p:not(.kicker, .valor) { color: var(--ink-soft); }
+.slide .tarjetas.cifras-fila .valor {
+  font-size: min(var(--size-title-xl),
+    ((100cqw - 2 * var(--slide-pad-x) - (var(--n, 2) - 1) * var(--slide-gutter)) / var(--n, 2) - 2 * max(var(--space-4), var(--size-body) * .9)) / 3.4);
+}
+
 /* variante .fondo (la alternativa viva de JP, 2026-10-11): el estado como fondo en lugar
    de solo la etiqueta. La ficha toma el -soft de su estado (.buena, .alerta, .critica en
    la ficha), pierde el borde (sin borde, el panel es la caja) y la etiqueta queda como
@@ -446,13 +588,20 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .tarjetas.fondo > .tarjeta.critica { background: var(--critical-soft); }
 .tarjetas.fondo .etiqueta { background: transparent; padding-inline: 0; justify-content: flex-start; min-width: 0; }
 .tarjetas.fondo .detalle { color: var(--ink); }
+/* v1.7.0: dentro de la señal de la clase, el estado vuelve a la etiqueta (con su caja, la de arriba) y la ficha .fondo
+   es una ficha más: su fondo suave, con la tinta clara de la señal encima, no se leería. El relleno y el ancho, los de
+   .etiqueta */
+:is(.slide, .vista, .seccion).clase .tarjetas.fondo > .tarjeta { background: var(--surface); border-color: var(--mark); }
+:is(.slide, .vista, .seccion).clase .tarjetas.fondo .etiqueta {
+  padding-inline: .7em; justify-content: center; min-width: calc(9 * (1ch + .06em) + 1.4em + 2px);
+}
 
 /* botón: en tinta y en mono, como en los decks de GEP201 y la app de evaluación
    (revisión, P3). Una identidad con manual de marca puede cambiarlo con --action */
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
   min-height: var(--tap); padding: 0 var(--space-5);
-  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; line-height: 1; letter-spacing: .06em; text-transform: uppercase;
   color: var(--on-action, var(--paper)); background: var(--action, var(--ink));
   border: 1px solid var(--action, var(--ink)); border-radius: var(--radius); cursor: pointer; text-decoration: none;
   transition: background-color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
@@ -478,12 +627,23 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
      <div class="alternativas">
        <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">…</span></button>…
      </div>
-     <p class="retro" data-para="b">…</p><p class="retro" data-para="a c d">…</p>
+     <p class="retro" data-para="b"><b>Correcto:</b> …</p><p class="retro" data-para="a c d"><b>No es eso:</b> …</p>
    </div>
    El clasificador: la misma pieza con .clasificar y alternativas cortas, sin .letra; van en
-   fila y en mono. Un contador opcional en la página: <p data-puntaje>…</p>, y un botón con
-   data-reiniciar. */
-.pregunta { display: grid; gap: var(--space-4); max-width: 46rem; }
+   fila y en mono.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, pasos 4 a 6): cada pregunta, en su ficha (el fondo y el
+   borde de la hoja de la lista de control): agrupa el enunciado, las alternativas y la explicación,
+   que antes iban todos a la misma distancia. Cada explicación empieza con su veredicto en <b> y dos
+   puntos. En el celular, un clasificador de tres categorías o más las pone una debajo de otra, a todo
+   el ancho; con dos, en dos mitades (antes se partían en renglones de distinto largo; usa :has(), y sin
+   él se queda en fila). El contador de cada paso, al final del paso, en una fila con su botón; cuenta y
+   reinicia solo las preguntas de su .seccion:
+   <div class="puntaje"><p data-puntaje></p><button class="boton secundario" type="button" data-reiniciar>Responder de nuevo</button></div> */
+.pregunta {
+  display: grid; gap: var(--space-4); max-width: 46rem;
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-5)) var(--space-5);
+}
 .pregunta > * { margin: 0; }
 .pregunta .enunciado { font-family: var(--font-display); font-size: calc(var(--size-body) * 1.25); font-weight: 700; line-height: 1.3; max-width: var(--measure); }
 .pregunta .alternativas { display: grid; gap: var(--space-2); }
@@ -496,17 +656,37 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 }
 .pregunta .alternativa:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pregunta:not(.respondida) .alternativa:hover { border-color: var(--ink); }
-.pregunta .alternativa .letra { flex: none; min-width: 1.2em; padding-top: .2em; font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; color: var(--ink-soft); }
-.pregunta .alternativa .texto { flex: 1; min-width: 0; }
+.pregunta .alternativa .letra { flex: none; min-width: 1.2em; padding-top: .2em; font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; color: var(--ink-soft); }
+/* v1.5.0: con la ficha, a 320 y 360 px la palabra más larga y la etiqueta ya no cabían en una fila y empujaban la
+   página; ahora, si no caben, la etiqueta baja a su renglón, a la derecha */
+.pregunta .alternativa { flex-wrap: wrap; row-gap: var(--space-2); }
+.pregunta .alternativa .texto { flex: 1 1 8rem; }
 .pregunta .alternativa .etiqueta { flex: none; align-self: center; }
+.pregunta:not(.clasificar) .alternativa .etiqueta { margin-left: auto; }
 .pregunta.respondida .alternativa { cursor: default; }
 .pregunta.respondida .alternativa:is(.correcta, .elegida) { border-color: var(--ink); }
 .pregunta.respondida .alternativa:not(.correcta):not(.elegida) { color: var(--ink-soft); }
 .pregunta .retro { font-size: var(--size-body); line-height: var(--leading); max-width: var(--measure); }
+.pregunta .retro > b:first-child { font-weight: 700; }
 .js .pregunta:not(.respondida) .retro, .js .pregunta .retro.otra { display: none; }
 .pregunta.clasificar .enunciado { font-family: var(--font-text); font-size: var(--size-body); font-weight: 400; line-height: var(--leading); }
 .pregunta.clasificar .alternativas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-.pregunta.clasificar .alternativa { width: auto; max-width: 100%; flex-wrap: wrap; row-gap: var(--space-1); align-items: center; font-family: var(--font-mono); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
+.pregunta.clasificar .alternativa { width: auto; max-width: 100%; flex-wrap: wrap; row-gap: var(--space-1); align-items: center; font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 44rem) {
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) { display: grid; }
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) > .alternativa { width: 100%; flex-wrap: nowrap; }
+  .pregunta.clasificar .alternativas:has(> .alternativa:nth-child(3)) .etiqueta { margin-left: auto; }
+  .pregunta.clasificar .alternativas:not(:has(> .alternativa:nth-child(3))) { display: grid; grid-template-columns: 1fr 1fr; }
+  .pregunta.clasificar .alternativas:not(:has(> .alternativa:nth-child(3))) > .alternativa { width: 100%; align-content: flex-start; }
+}
+/* el contador de un paso: el avance a la izquierda y el botón a la derecha; si no caben (en el celular), el
+   botón baja a la izquierda, debajo del avance. La misma cabecera que la de la lista de control */
+.puntaje {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  max-width: 46rem; margin: 0; padding-top: var(--space-4); border-top: 1px solid var(--mark);
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-soft);
+}
+.puntaje > * { margin: 0; }
 
 /* desplegable: <details> nativo (teclado y lectores de pantalla sin JS) */
 .desplegable { background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); }  /* v1.1.0: antes --line */
@@ -527,37 +707,79 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    como la alternativa de la pregunta) y una casilla nativa en tinta; lo marcado pasa el borde a tinta,
    sin color (cada color dice una sola cosa). El avance va en mono («4 de 10») con una pista como la del
    progreso de la página del plan. nucleo/pagina.js guarda lo marcado en el navegador y lo cuenta; sin
-   JS se marca igual y no guarda. Su forma no la ha visto JP: va en galeria/recurso-demo.html.
+   JS se marca igual y no guarda.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, paso 2, E: la distribución del autochequeo original de
+   GEP201 con la identidad de hoy): la lista en una hoja (--surface, borde --mark, relleno), que la separa
+   del texto que se lee; una cabecera con el avance y el botón para empezar de nuevo, cerrada por un
+   filete; los criterios en renglones con filete de --mark (3:1, el de un control), sin caja; lo marcado se
+   atenúa a --ink-soft y lo que falta queda en tinta (F4: para destacar, se atenúa el resto); en la
+   computadora, los criterios a 0,9 del cuerpo; la nota, al pie.
    <div class="lista-control" data-lista="cadena">
-     <p class="avance"><span data-avance>0 de 6</span> <span class="pista" aria-hidden="true"><span class="barra"></span></span></p>
+     <p class="avance"><span data-avance>0 de 6</span> <span class="pista" aria-hidden="true"><span class="barra"></span></span>
+       <button class="boton secundario" type="button" data-desmarcar>Empezar de nuevo</button></p>
      <fieldset><legend class="kicker">El problema</legend>
        <label class="criterio"><input type="checkbox"> <span>…</span></label>…</fieldset>
-     <p class="nota">Tu avance se guarda en este navegador. <button class="boton secundario" type="button" data-desmarcar>Empezar de nuevo</button></p>
+     <p class="nota">Tu avance se guarda en este navegador.</p>
    </div> */
-.lista-control { --hecho: 0; display: grid; gap: var(--space-4); max-width: 46rem; }  /* --hecho (0 a 1) lo pone pagina.js */
+.lista-control {
+  --hecho: 0; display: grid; gap: var(--space-5); max-width: 46rem;  /* --hecho (0 a 1) lo pone pagina.js */
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+  padding: var(--space-4) clamp(var(--space-4), 4vw, var(--space-6)) var(--space-5);
+}
 .lista-control > * { margin: 0; }
-.lista-control fieldset { display: grid; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.lista-control fieldset { display: grid; gap: 0; min-width: 0; margin: 0; padding: 0; border: 0; }
 .lista-control legend { padding: 0; margin-bottom: var(--space-2); }
 .lista-control .criterio {
-  display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) var(--space-4);
-  font-size: var(--size-body); line-height: var(--leading); background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius); cursor: pointer;
-  transition: border-color var(--dur-1) var(--ease-out);
+  display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--tap); padding: var(--space-3) 0;
+  font-size: var(--size-body); line-height: var(--leading); border-top: 1px solid var(--mark); cursor: pointer;
 }
+.lista-control fieldset > .criterio:last-child { border-bottom: 1px solid var(--mark); }
 .lista-control .criterio input { flex: none; width: 1.25em; height: 1.25em; margin: .15em 0 0; accent-color: var(--ink); cursor: pointer; }
-.lista-control .criterio:hover, .lista-control .criterio:has(input:checked) { border-color: var(--ink); }
+.lista-control .criterio:hover > span { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: .2em; }
+.lista-control .criterio:has(input:checked) { color: var(--ink-soft); }
 .lista-control .criterio:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lista-control .criterio input:focus-visible { outline: none; }
-.lista-control .avance { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
-.lista-control .avance .pista { flex: 1; max-width: 12rem; height: .6em; background: var(--line); border-radius: var(--radius); overflow: hidden; }
+/* la cabecera: el avance a la izquierda y el botón a la derecha; si no caben, el botón baja a la izquierda */
+.lista-control .avance {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3);
+  max-width: none; padding-bottom: var(--space-4); border-bottom: 1px solid var(--mark);
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-soft);
+}
+.lista-control .avance .pista { flex: 1; max-width: 12rem; height: .6em; margin-right: auto; background: var(--line); border-radius: var(--radius); overflow: hidden; }
 .lista-control .avance .barra { display: block; width: calc(var(--hecho) * 100%); height: 100%; background: var(--ink); }
 .lista-control .nota { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--size-meta); color: var(--ink-soft); }
+@media (min-width: 75rem) {
+  .lista-control .criterio { font-size: .9em; }
+}
+
+/* copiar (v1.6.0; tres recursos la tenían, cada uno con su copia local: la revisión con IA de GEP201, las entregas
+   con IA del Taller PpR y la guía «Un asistente de evidencia»): quien la usa copia un texto para pegarlo en otra
+   herramienta (un prompt, una plantilla de bitácora). Un rótulo opcional (.kicker), el texto en un <pre> en mono con
+   el fondo y el borde de la ficha, el botón secundario y lo que pasó («Copiado»), que también lo oye un lector de
+   pantalla. Un párrafo por renglón: pre-wrap lo parte al ancho de la pantalla (un texto partido a mano a unos 76
+   caracteres se corta a la mitad de cada línea en el celular). nucleo/pagina.js copia el <pre> cuyo id dice
+   data-copiar; si el navegador no deja, lo selecciona y lo dice. Sin JS, el texto se ve y se selecciona a mano.
+   <div class="copiar">
+     <p class="kicker">El prompt</p>
+     <pre id="pedido">…</pre>
+     <button class="boton secundario" type="button" data-copiar="pedido">Copiar el pedido</button>
+     <span class="hecho" aria-live="polite"></span>
+   </div> */
+.copiar { display: grid; gap: var(--space-3); justify-items: start; max-width: 46rem; }
+.copiar > .kicker { margin: 0; }
+.copiar pre {
+  width: 100%; margin: 0; padding: var(--space-3) var(--space-4); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); line-height: var(--leading);
+  background: var(--surface); border: 1px solid var(--mark); border-radius: var(--radius);
+}
+.copiar .hecho { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-soft); }
 
 /* tabla: filetes finos, cabeceras en mono, cifras alineadas */
 .tabla-contenedor { overflow-x: auto; }
 .tabla { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-.tabla th { font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; }
+.tabla th { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: left; }
 .tabla th, .tabla td { padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.tabla .num { text-align: right; font-family: var(--font-mono); }
+.tabla .num { text-align: right; font-family: var(--font-apparatus, var(--font-mono)); }
 .tabla caption { caption-side: bottom; text-align: left; font-size: var(--size-meta); color: var(--ink-faint); padding-top: var(--space-2); }
 /* la fila que hay que mirar (v0.7.1, decisión de JP del 2026-10-11, D de la ronda 3 de
    exploraciones/2026-10-11-extraccion/): no se marca la fila, se atenúan las demás. La
@@ -587,7 +809,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
      <dt>Programa A</dt><dd style="--v: .82"><span class="barra destacada"></span><span class="valor">82 %</span></dd>…
    </dl> */
 .marco { margin: 0; }
-.barras { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .6em .9em; align-items: center; margin: var(--space-3) 0 0; font-family: var(--font-mono); font-size: var(--size-meta); }
+.barras { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .6em .9em; align-items: center; margin: var(--space-3) 0 0; font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); }
 .barras dt { color: var(--ink-soft); }
 .barras dd { position: relative; height: 1.2em; margin: 0 var(--valor-ancho, 4.5em) 0 0; }
 .barras .barra { display: block; width: calc(var(--v) * 100%); height: 100%; background: var(--mark); border-radius: var(--radius); }
@@ -635,7 +857,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .grafico-columnas .tope { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .3em; border-bottom: 1px solid var(--line); }
 .grafico-columnas .barra { width: 62%; height: calc(var(--alto) * var(--v)); background: var(--mark); }
 .grafico-columnas .col.destacada .barra { background: var(--accent); }
-.grafico-columnas .valor, .grafico-columnas .etq { font-family: var(--font-mono); font-size: var(--size-meta); font-variant-numeric: tabular-nums; text-align: center; }
+.grafico-columnas .valor, .grafico-columnas .etq { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-variant-numeric: tabular-nums; text-align: center; }
 .grafico-columnas .etq { color: var(--ink-soft); }
 .grafico-columnas .col.destacada .valor { color: var(--accent-ink); font-weight: 500; }
 
@@ -753,7 +975,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 }
 .red > .cabecera {
   grid-row: 1; grid-column: var(--col); align-self: end; margin: 0; max-width: none; white-space: nowrap;
-  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft);
 }
 .red > .nodo {
   grid-column: var(--col); grid-row: var(--fila) / span var(--filas, 1); align-self: center; position: relative; z-index: 1;
@@ -784,7 +1006,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .red > .leyenda {
   grid-column: var(--col, 1 / -1); grid-row: var(--fila, auto); align-self: end; z-index: 1;
   display: flex; flex-wrap: wrap; gap: .35em 1.2em; margin: 0; max-width: none;
-  font-family: var(--font-mono); font-size: var(--size-meta); line-height: 1.3; color: var(--ink-soft);
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); line-height: 1.3; color: var(--ink-soft);
 }
 .red > .leyenda > span { display: inline-flex; align-items: center; gap: .55em; white-space: nowrap; }
 .red .leyenda .muestra { display: inline-block; flex: none; width: 2em; height: 0; border-top: 2.5px solid var(--ink-soft); }
@@ -797,6 +1019,27 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    de pantalla (red.js pone .con-flechas) */
 .red > .relaciones { grid-column: 1 / -1; margin: .5em 0 0; padding-left: 1.2em; font-size: var(--size-meta); line-height: 1.3; }
 .red.con-flechas > .relaciones { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; padding: 0; }
+
+/* el cuadrante (v1.6.0; A de la exploración del 2026-12-06, elegida por JP el 2026-12-10, con el borde
+   en --mark: exploraciones/2026-12-06-cifras-cuadrante-tabla/): dónde está cada actor en dos ejes
+   (poder e interés, por ejemplo) y, si se mueve uno, de dónde a dónde. Antes, local en la sesión 13 de
+   GEP201 (.cuadrante) y en el Taller PpR (.quad). Una retícula de cuatro celdas: el rótulo de cada fila
+   a la izquierda y el de cada columna abajo, en mono; cada actor, una pastilla. El que cambia (.cambia),
+   en el azul de fondo (el «mira esto», una vez); su lugar de antes (.antes), punteado y atenuado. El
+   borde de celdas y pastillas, en --mark (3:1; con --line daba 1,41:1). En el celular, dos columnas y el
+   rótulo de cada fila a lo ancho, encima.
+   <div class="cuadrante">
+     <p class="eje fila">Poder alto</p><div class="celda"></div><div class="celda"><p class="actor">Congreso</p>…</div>
+     <p class="eje fila">Poder bajo</p><div class="celda"></div><div class="celda"><p class="actor antes">Jóvenes · diciembre</p>…</div>
+     <p class="eje"></p><p class="eje col">Interés bajo</p><p class="eje col">Interés alto</p>
+   </div> */
+.cuadrante { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); }
+.cuadrante .eje { display: flex; align-items: center; margin: 0; font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-faint); }
+.cuadrante .eje.col { justify-content: center; }
+.cuadrante .celda { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--space-2); min-height: 6.5rem; padding: var(--space-3); border: 1px solid var(--mark); }
+.cuadrante .actor { margin: 0; padding: var(--space-1) var(--space-3); border: 1px solid var(--mark); border-radius: var(--radius); font-size: var(--size-body); }
+.cuadrante .actor.antes { color: var(--ink-faint); border-style: dashed; }
+.cuadrante .actor.cambia { background: var(--accent-soft); color: var(--ink); border-color: var(--accent); font-weight: 700; }
 
 /* cierre con el QR (v0.7.0; la última diapositiva de la sesión 7): el texto y el enlace en las
    columnas 1 a 8, el código en las 9 a 12. El código va siempre negro sobre blanco, también en
@@ -812,7 +1055,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .qr-campo > :not(.qr) { grid-column: 1 / 9; min-width: 0; }
 .qr-campo > :not(.qr) > * { margin: 0 0 var(--slide-gap, var(--space-4)); }
 .qr-campo > :not(.qr) > :last-child { margin-bottom: 0; }
-.qr-campo a { font-family: var(--font-mono); font-size: var(--size-meta); }
+.qr-campo a { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); }
 .qr-campo > .qr { grid-column: 9 / 13; justify-self: end; box-sizing: border-box; width: var(--qr); max-width: 100%; height: auto;
   padding: calc(var(--qr) * 4 / (var(--qr-modulos, 29) + 8)); color: var(--qr-ink); background: var(--qr-paper); }
 
@@ -847,10 +1090,20 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   .red > .nodo { padding: .3em .4em .35em; }
   .red .nodo :is(.nombre, .detalle) { font-size: var(--size-meta); }
   .red > .leyenda { grid-column: 1 / -1; grid-row: auto; margin-top: .4em; }
+  /* las cifras en fila: de dos en dos (el canal y el relleno, más angostos; el número, a 1,6 del cuerpo) */
+  .tarjetas.cifras-fila { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-3); row-gap: var(--space-3); }
+  .tarjetas.cifras-fila > .tarjeta { grid-row: span var(--filas, 1); grid-template-rows: subgrid; padding: var(--space-3); }
+  .slide .tarjetas.cifras-fila .valor { font-size: calc(var(--size-body) * 1.6); }
+  /* el cuadrante: dos columnas y el rótulo de cada fila a lo ancho, encima */
+  .cuadrante { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cuadrante .eje.fila { grid-column: 1 / -1; }
+  /* la esquina vacía sale: con ella, «Interés bajo» caía bajo la columna de la derecha y «Interés alto»,
+     en otra fila (lo traía la regla local de la sesión 13) */
+  .cuadrante .eje:empty { display: none; }
 }
 </style>
-<style data-bv="nucleo/pagina.css" data-version="1.4.0">
-/* base-visual · núcleo · página — v1.4.0 (Etapa 3: el marco de un recurso y de una app)
+<style data-bv="nucleo/pagina.css" data-version="1.7.0">
+/* base-visual · núcleo · página — v1.7.0 (la voz del aparato; lo demás, desde la v1.6.0)
    El marco de una página, como deck.css lo es de un deck: lo que comparten los recursos de clase y las
    apps (skill recurso-interactivo). Sale de lo que ya existía, sin decisión visual nueva:
    - la cabeza, el filete de tinta de cada sección y el índice en mono, de la página del plan
@@ -861,6 +1114,17 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
      2026-10-24 (revisiones/2026-10-24-recursos-y-apps/).
    Nada aparece al desplazarse: todo se ve sin JS (principios/universales.md). La barra de arriba no es
    fija (en el celular le quitaría alto a la lectura). Solo lee tokens; lo táctil mide --tap.
+   v1.5.0 (exploraciones/2026-10-29-recursos/, pasos 1 y 3, decisiones de JP del 2026-10-29): desde 75rem
+   (1200 px; la laptop de JP da 1536), el ancho G: la letra base a 20 px y la columna de 46rem al centro; la
+   barra de esquina a esquina (sigue sin ser fija); el índice, fijo a la izquierda y alineado con «Volver»;
+   en una pantalla de más de 80rem, todo en un marco de 80rem al centro. La app, con la misma escala: la
+   cabecera de esquina a esquina y las pestañas, el cuerpo y el contenido de la barra de acción en la
+   columna. Debajo de 1200 px (el celular, la tablet, una ventana más chica), lo de siempre. El índice fijo
+   mide 104 px más 44 por enlace: con los 9 de techo de la skill, unos 540 de los 697 de alto de la laptop.
+   v1.6.0 (lo técnico del diagnóstico de claude.ai, 2026-12-06; lo resolvían la página del CEPLAN y una entrega del
+   Taller PpR en su <style>): lo ancho ya no ensancha la página. Un hijo de la grilla de la página, de la cabeza, de
+   una sección o de la app puede encogerse (min-width: 0): una tabla ancha se desplaza en su .tabla-contenedor; y
+   las referencias parten sus URL largas.
 
    Un recurso:
    <header class="pagina-barra"><a href="…">Volver a GEP201</a><button id="theme-btn" class="boton secundario" type="button">Tema</button></header>
@@ -879,20 +1143,28 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    Una app:
    <div class="app">
      <header class="app-cabeza"><p class="nombre">…</p><p class="contexto">…</p><span class="etiqueta buena estado">Guardado</span></header>
-     <div class="app-modos" role="tablist"><button role="tab" aria-selected="true" aria-controls="modo-1">…</button>…</div>
+     <nav aria-label="Modos"><div class="app-modos" role="tablist"><button role="tab" aria-selected="true" aria-controls="modo-1">…</button>…</div></nav>
      <main class="app-cuerpo"><section id="modo-1" role="tabpanel">…</section>…</main>
-     <div class="app-accion"><p class="pista">…</p><button class="boton" type="button">…</button></div>
-   </div> */
+     <footer class="app-accion"><p class="pista">…</p><button class="boton" type="button">…</button></footer>
+   </div>
+   (v1.5.0: las pestañas dentro de un <nav> y la barra de acción en un <footer>, para que todo quede en una región;
+   axe lo avisaba en la app de prueba, galeria/app-demo.html)
+   v1.7.0 (paso 7 de los estilos distintos, la firma): la barra, las anclas, el pie y el contexto de una app van en la
+   voz del aparato de la identidad (--font-apparatus, con la mono de respaldo; ver componentes.css). */
 
 .pagina-barra, .pagina, .pagina-pie { max-width: 46rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
 
 /* volver al índice del curso y el tema, en la voz del aparato (F3) */
-.pagina-barra { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); font-family: var(--font-mono); font-size: var(--size-meta); }
+.pagina-barra { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); }
 .pagina-barra a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .pagina-barra .boton { margin-left: auto; }
 
 .pagina { display: grid; gap: var(--space-7); padding-block: var(--space-6) var(--space-8); }
 .pagina > * { margin: 0; }
+/* v1.6.0: sin esto, el hijo de una grilla toma como ancho mínimo el de su contenido: una .tabla ancha dentro de su
+   .tabla-contenedor ensanchaba la página (80 px de desborde en el celular, en la página del CEPLAN) en vez de
+   desplazarse dentro del contenedor */
+.pagina > *, .cabeza > *, .seccion > *, .app > *, .app-cuerpo > [role="tabpanel"] > * { min-width: 0; }
 .pagina .kicker { max-width: none; }
 
 /* la cabeza: la cornisa dice dónde está la página (F1); el título, lo que se va a poder hacer o la tesis */
@@ -901,7 +1173,7 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .cabeza .titulo { font-size: var(--step-4); max-width: 22ch; }
 .entrada { font-size: var(--step-1); line-height: 1.45; color: var(--ink-soft); max-width: 62ch; }
 /* el índice de la página: las secciones, en mono */
-.anclas { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-family: var(--font-mono); font-size: var(--size-meta); }
+.anclas { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); }
 .anclas a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 /* cada sección, un paso: el filete de tinta arriba, la cornisa con el paso, un título que afirma o que es
@@ -910,10 +1182,11 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .seccion > * { margin: 0; }
 .seccion > .kicker { margin-bottom: calc(-1 * var(--space-2)); }
 .seccion > .titulo { font-size: var(--step-2); }
-/* las referencias del final van además de la fuente junto a cada bloque (F2), nunca en su lugar */
-.referencias :is(ol, ul) { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; font-size: var(--size-meta); color: var(--ink-soft); }
+/* las referencias del final van además de la fuente junto a cada bloque (F2), nunca en su lugar. v1.6.0: una URL
+   larga se parte donde haga falta (en el celular ensanchaba la página: 397 px en 390, en una entrega del Taller PpR) */
+.referencias :is(ol, ul) { display: grid; gap: var(--space-2); margin: 0; padding-left: 1.2em; font-size: var(--size-meta); color: var(--ink-soft); overflow-wrap: anywhere; }
 
-.pagina-pie { padding-bottom: var(--space-6); font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.pagina-pie { padding-bottom: var(--space-6); font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-soft); }
 
 /* la app: una herramienta con estados. Ocupa la pantalla (100dvh, con la zona segura); la cabecera dice
    qué es y en qué contexto se usa; los modos, en pestañas; la acción principal, abajo y siempre a mano */
@@ -922,19 +1195,22 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 .app-cabeza { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: max(var(--space-3), env(safe-area-inset-top)) var(--space-3); border-bottom: 1px solid var(--line); }
 .app-cabeza > * { margin: 0; }
 .app-cabeza .nombre { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; line-height: var(--leading-tight); }
-.app-cabeza .contexto { font-family: var(--font-mono); font-size: var(--size-meta); color: var(--ink-soft); }
+.app-cabeza .contexto { font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); color: var(--ink-soft); }
 .app-cabeza .estado { margin-left: auto; }
 /* las pestañas: la elegida en tinta con su filete; las demás, atenuadas (F4: para destacar, se atenúa el resto) */
 .app-modos { display: flex; gap: var(--space-5); overflow-x: auto; border-bottom: 1px solid var(--line); }
 .app-modos [role="tab"] {
   flex: none; min-height: var(--tap); padding: 0; background: none; border: 0; border-bottom: 2px solid transparent;
-  font-family: var(--font-mono); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--font-apparatus, var(--font-mono)); font-size: var(--size-meta); font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
   color: var(--ink-soft); cursor: pointer;
 }
 .app-modos [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
 .app-modos [role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .app-cuerpo { padding-block: var(--space-5); }
 .app-cuerpo > [role="tabpanel"] { display: grid; gap: var(--space-4); }
+/* v1.5.0: el display de arriba le ganaba a [hidden] (la regla del navegador pierde ante cualquiera de la página) y
+   los paneles ocultos se veían apilados debajo del activo */
+.app-cuerpo > [role="tabpanel"][hidden] { display: none; }
 .app-accion { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3) max(var(--space-3), env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--mark); }
 .app-accion .pista { margin: 0; font-size: var(--size-meta); color: var(--ink-soft); }
 /* lo que se ve cuando todavía no hay nada: qué falta y qué hacer, no una caja vacía */
@@ -944,6 +1220,22 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
 @media (max-width: 44rem) {
   .cabeza .titulo { font-size: var(--step-3); }
   .pagina { gap: var(--space-6); }
+}
+
+/* v1.5.0: la computadora (G y la app B). --riel es donde empieza el riel de la izquierda («Volver» y el
+   índice); sus porcentajes se resuelven donde se usa (el ancho de la página, sin la barra de desplazamiento).
+   Si el índice no cabe en el margen (entre 1200 y unos 1400 px), la columna se corre a la derecha lo justo */
+@media (min-width: 75rem) {
+  html { font-size: 125%; }
+  :root { --riel: max(clamp(16px, 4vw, 40px), (100% - 80rem) / 2 + clamp(16px, 4vw, 40px)); }
+  .pagina-barra { max-width: 80rem; }
+  .anclas {
+    position: fixed; top: calc(var(--tap) + var(--space-7)); left: var(--riel);
+    width: 12rem; flex-direction: column; gap: 0;
+  }
+  .anclas::before { content: "En esta página"; color: var(--ink-faint); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); margin-bottom: var(--space-2); }
+  .pagina, .pagina-pie { margin-left: max(calc(var(--riel) + 12rem), (100% - 46rem) / 2); margin-right: auto; }
+  .app-modos, .app-cuerpo, .app-accion { padding-inline: max(clamp(16px, 4vw, 40px), (100% - 46rem) / 2 + clamp(16px, 4vw, 40px)); }
 }
 </style>
 <style>
@@ -1003,15 +1295,15 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
       <p class="retro" data-para="probada sinprueba">No afirma ninguna causa: solo mide cuántos docentes faltaban. Es un dato de magnitud.</p>
     </div>
     <div class="pregunta clasificar" data-correcta="probada">
-      <p class="enunciado">En escuelas sorteadas para usar una cámara que registraba la asistencia, el ausentismo docente bajó 21 puntos frente a las no sorteadas</p>
+      <p class="enunciado">En escuelas de una ONG de Rajastán (India), con un solo docente y elegidas por sorteo, una cámara registraba la asistencia y el sueldo dependía de ella. El ausentismo docente bajó 21 puntos frente a las no sorteadas</p>
       <div class="alternativas">
         <button class="alternativa" type="button" data-valor="magnitud">Magnitud</button>
         <button class="alternativa" type="button" data-valor="probada">Causa probada</button>
         <button class="alternativa" type="button" data-valor="sinprueba">Causa sin prueba</button>
       </div>
-      <p class="retro" data-para="probada">Correcto: el sorteo crea un grupo de comparación igual al tratado, así que la diferencia se debe a la cámara. Fuente: Duflo, Hanna y Ryan (2012).</p>
-      <p class="retro" data-para="magnitud">Tiene una cifra, pero no es solo un conteo: compara escuelas con y sin cámara, asignadas al azar. Eso la vuelve evidencia causal.</p>
-      <p class="retro" data-para="sinprueba">Aquí sí hay prueba: las escuelas se sortearon, así que la única diferencia sistemática entre los grupos es la cámara.</p>
+      <p class="retro" data-para="probada">Correcto: el sorteo crea un grupo de comparación que, en promedio, es igual al tratado. Por eso la diferencia se debe al programa: la cámara y el sueldo atado a la asistencia. Fuente: Duflo, Hanna y Ryan (2012).</p>
+      <p class="retro" data-para="magnitud">Tiene una cifra, pero no es solo un conteo: compara escuelas con y sin el programa, asignadas al azar. Eso la vuelve evidencia causal.</p>
+      <p class="retro" data-para="sinprueba">Aquí sí hay prueba: las escuelas se sortearon, así que la única diferencia sistemática es el programa: la cámara y un sueldo que depende de la asistencia.</p>
     </div>
     <div class="pregunta clasificar" data-correcta="sinprueba">
       <p class="enunciado">«La desnutrición crónica bajó 8 puntos en la última década, lo que demuestra el impacto del programa»</p>
@@ -1036,14 +1328,14 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
       <p class="retro" data-para="probada">No hay comparación con hogares sin el programa: la causa se afirma, no se prueba.</p>
     </div>
     <div class="pregunta clasificar" data-correcta="probada">
-      <p class="enunciado">Cuando el tablero de los supervisores marcaba una clínica, la asistencia de sus médicos subía de 23,6&nbsp;% a 41,3&nbsp;%, frente a clínicas casi iguales sin marcar</p>
+      <p class="enunciado">En Punjab (Pakistán), el 41,3&nbsp;% de los médicos estaba presente en las clínicas que marcó el tablero de los jefes de salud, y el 23,6&nbsp;% en las que quedaron justo sin marcar</p>
       <div class="alternativas">
         <button class="alternativa" type="button" data-valor="magnitud">Magnitud</button>
         <button class="alternativa" type="button" data-valor="probada">Causa probada</button>
         <button class="alternativa" type="button" data-valor="sinprueba">Causa sin prueba</button>
       </div>
-      <p class="retro" data-para="probada">Correcto: compara clínicas justo arriba y justo abajo del umbral que las marcaba, que en lo demás son casi iguales (regresión discontinua). Fuente: Callen et al. (2020).</p>
-      <p class="retro" data-para="magnitud">No solo cuenta: compara clínicas marcadas con otras casi iguales que no lo fueron. Esa comparación es lo que la vuelve causal.</p>
+      <p class="retro" data-para="probada">Correcto: compara clínicas justo arriba y justo abajo del umbral que las marcaba. Los autores suponen que, sin la marca, habrían evolucionado igual, y lo ponen a prueba (regresión discontinua). Fuente: Callen et al. (2020).</p>
+      <p class="retro" data-para="magnitud">No solo cuenta: compara clínicas marcadas con otras que quedaron justo al otro lado del umbral. Esa comparación es lo que la vuelve causal.</p>
       <p class="retro" data-para="sinprueba">Sí hay prueba: el grupo de comparación son clínicas que quedaron apenas del otro lado del umbral.</p>
     </div>
     <p class="kicker" data-puntaje></p>
@@ -1059,16 +1351,17 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     <p class="cuerpo">El problema es la segunda parte. Lo que habría pasado con los participantes si no hubieran recibido el programa se llama el <b>contrafactual</b>, y nunca se observa: una persona recibe el programa o no lo recibe, no las dos cosas a la vez. Por eso el contrafactual se <b>estima</b>, y toda evaluación de impacto es, en el fondo, una manera de estimarlo bien.</p>
     <p class="fuente">Gertler, P. J. et al. (2016). <i>Impact evaluation in practice</i> (2.ª ed.). Banco Mundial y BID, <span style="white-space: nowrap">pp. 48-49</span>. Traducción propia.</p>
     <div class="pregunta" data-correcta="b">
-      <p class="enunciado">La presencia docente en Punjab pasó de 85&nbsp;% a 92&nbsp;% en dos años. ¿Por qué esa cifra sola no da el impacto de la reforma?</p>
+      <p class="enunciado">La presencia docente en Punjab (Pakistán) pasó de 80,7&nbsp;% en la línea de base a 92,1&nbsp;% en diciembre de 2012. ¿Por qué esa cifra sola no da el impacto de la reforma?</p>
       <div class="alternativas">
         <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Porque el dato lo recogió el mismo gobierno</span></button>
         <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Porque no sabemos cuánto habría sido sin la reforma</span></button>
-        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Porque 7 puntos es una mejora pequeña</span></button>
+        <button class="alternativa" type="button" data-valor="c"><span class="letra">C</span><span class="texto">Porque 11 puntos es una mejora pequeña</span></button>
       </div>
       <p class="retro" data-para="b">Eso es. Falta el contrafactual: cuánto habría sido la presencia en 2012 si no hubiera habido reforma. Quizá habría subido igual, o habría bajado.</p>
       <p class="retro" data-para="a">Es una duda razonable sobre la calidad del dato, pero no es el problema principal: aun con un dato perfecto, faltaría saber qué habría pasado sin la reforma.</p>
       <p class="retro" data-para="c">El tamaño no es el problema. Una mejora grande tampoco sería impacto si habría ocurrido igual sin la reforma.</p>
     </div>
+    <p class="fuente">Barber (2013), figura 3, p. 16. Sin contar a los docentes en exámenes ni en capacitación autorizada, 91,0&nbsp;%.</p>
   </section>
 
   <section class="seccion" id="paso-3">
@@ -1076,9 +1369,9 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     <h2 class="titulo">Comparar antes y después, o con quien no quiso entrar, engaña</h2>
     <div class="tarjetas" style="--n: 2; --filas: 3">
       <div class="tarjeta"><p class="kicker">Atajo 1</p><p class="nombre">Antes y después</p><p>Usa a los mismos participantes antes del programa como su contrafactual. Supone que, sin el programa, nada habría cambiado; pero en el tiempo cambian la economía, otras políticas, el clima.</p></div>
-      <div class="tarjeta"><p class="kicker">Atajo 2</p><p class="nombre">Inscritos y no inscritos</p><p>Compara a quienes eligieron entrar con quienes no. Pero quien se inscribe suele ser distinto (más motivado, mejor informado): es el <b class="destacado">sesgo de selección</b>.</p></div>
+      <div class="tarjeta"><p class="kicker">Atajo 2</p><p class="nombre">Inscritos y no inscritos</p><p>Compara a quienes eligieron entrar con quienes no. Pero quien se inscribe suele ser distinto (más motivado, con más expectativas): es el <b class="destacado">sesgo de selección</b>.</p></div>
     </div>
-    <p class="fuente">Gertler et al. (2016), <span style="white-space: nowrap">pp. 54-58</span>.</p>
+    <p class="fuente">Gertler et al. (2016), <span style="white-space: nowrap">pp. 54-59</span>.</p>
     <div class="pregunta" data-correcta="c">
       <p class="enunciado">Un ministerio prueba un programa en los distritos que se ofrecieron de voluntarios y los compara con los que no. ¿Qué atajo es?</p>
       <div class="alternativas">
@@ -1111,16 +1404,16 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
       <table class="tabla">
         <thead><tr><th scope="col">Método</th><th scope="col">Cómo arma el grupo de comparación</th></tr></thead>
         <tbody>
-          <tr><td><b>Asignación aleatoria</b></td><td>Sortea quién recibe el programa: con grupos grandes, el sorteo los hace iguales en todo (cap. 4). Ejemplo: las cámaras en India.</td></tr>
+          <tr><td><b>Asignación aleatoria</b></td><td>Sortea quién recibe el programa: con grupos grandes, el sorteo los hace iguales en promedio, también en lo que no se mide (cap. 4). Ejemplo: las cámaras y el sueldo por asistencia en India.</td></tr>
           <tr><td><b>Regresión discontinua</b></td><td>Compara a quienes quedaron justo arriba y justo abajo de un umbral de elegibilidad (cap. 6). Ejemplo: las clínicas marcadas en Punjab.</td></tr>
           <tr><td><b>Diferencias en diferencias</b></td><td>Compara cuánto cambió el grupo tratado con cuánto cambió otro grupo. Supone que, sin el programa, los dos habrían seguido tendencias iguales (cap. 7).</td></tr>
           <tr><td><b>Emparejamiento</b></td><td>Busca, para cada participante, alguien parecido en lo que se puede medir. Supone que no hay diferencias importantes que no se midieron (cap. 8).</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="fuente">Gertler et al. (2016), caps. 4, 6, 7 y 8 (<span style="white-space: nowrap">pp. 63</span>, 113, 129-141 y 143).</p>
+    <p class="fuente">Gertler et al. (2016), caps. 4, 6, 7 y 8 (<span style="white-space: nowrap">pp. 63-68</span>, 113, 129-141 y 143).</p>
     <div class="pregunta" data-correcta="b">
-      <p class="enunciado">Barber compara el Punjab de Pakistán con el de India: parejos en 2011 y Pakistán adelante en 2012. ¿A qué método se parece?</p>
+      <p class="enunciado">Barber compara el Punjab de Pakistán con el de India: parejos en 2011 y, en 2012, Pakistán adelante en la mayoría de los indicadores de una encuesta rural (ASER). ¿A qué método se parece?</p>
       <div class="alternativas">
         <button class="alternativa" type="button" data-valor="a"><span class="letra">A</span><span class="texto">Asignación aleatoria</span></button>
         <button class="alternativa" type="button" data-valor="b"><span class="letra">B</span><span class="texto">Diferencias en diferencias</span></button>
@@ -1136,12 +1429,12 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   <section class="seccion" id="paso-6">
     <p class="kicker">Paso 6 · Seguir y evaluar</p>
     <h2 class="titulo">El seguimiento avisa; la evaluación explica</h2>
-    <p class="cuerpo">El seguimiento mide cada mes si un indicador va según lo previsto: sirve para gestionar y para decidir rápido. La evaluación de impacto estima cuánto del cambio se debe al programa: sirve para decidir si el programa merece seguir o crecer. Un buen sistema necesita las dos, y no conviene pedirle a una lo que solo puede dar la otra.</p>
+    <p class="cuerpo">El seguimiento mide de forma continua si un indicador va según lo previsto: sirve para gestionar y para decidir rápido. La evaluación de impacto estima cuánto del cambio se debe al programa: sirve para decidir si el programa merece seguir o crecer. Un buen sistema necesita las dos, y no conviene pedirle a una lo que solo puede dar la otra.</p>
     <figure class="cita-sola">
-      <figcaption class="kicker">Barber, sobre los datos de su unidad de monitoreo</figcaption>
-      <blockquote>«[El dato] es sin duda suficientemente bueno para fines de gestión, pero por sí solo nunca será del todo convincente para un público escéptico.»</blockquote>
+      <figcaption class="kicker">Barber, sobre los datos de la unidad de monitoreo del gobierno de Punjab</figcaption>
+      <blockquote>«[El dato] es sin duda suficientemente bueno para fines de gestión, pero por sí solo nunca será del todo convincente para un público escéptico, ni en Pakistán ni en otro lugar.»</blockquote>
     </figure>
-    <p class="fuente">Barber (2013), p. 22. Traducción propia. La distinción entre seguimiento y evaluación, basada en razonamiento a partir de Gertler et al. (2016), cap. 1.</p>
+    <p class="fuente">Barber (2013), p. 22. Traducción propia. La distinción entre seguimiento y evaluación, basada en razonamiento a partir de Gertler et al. (2016), <span style="white-space: nowrap">pp. 7-8</span>.</p>
   </section>
 
   <section class="seccion" id="paso-7">
@@ -1172,8 +1465,8 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
   </section>
 </main>
 <footer class="pagina-pie">Taller PpR · Tema IV · EGPP-PUCP · noviembre de 2026</footer>
-<script data-bv="nucleo/pagina.js" data-version="1.4.0">
-/* base-visual · núcleo · página (JS) — v1.4.0 (Etapa 3: el marco de un recurso y de una app)
+<script data-bv="nucleo/pagina.js" data-version="1.6.0">
+/* base-visual · núcleo · página (JS) — v1.6.0 (Etapa 4: suma Copiar; v1.4.0, el marco de un recurso y de una app)
    Lo que hace una página del núcleo (un recurso o una app; skill recurso-interactivo). Cada parte no hace
    nada si su pieza no está, y sin JS todo se ve y se usa igual (solo no se guarda nada):
    - el botón «Tema» (#theme-btn): claro por defecto y el oscuro si la persona lo elige, recordado con la
@@ -1182,7 +1475,10 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
      data-lista (único en la página), cuenta el avance en [data-avance] y --hecho, y lo desmarca todo con
      un botón [data-desmarcar] (no data-reiniciar: ese es el de la pregunta);
    - las pestañas de una app ([role="tablist"] con [role="tab"][aria-controls]): muestran el panel de la
-     elegida y ocultan los demás (sin JS se ven todos). */
+     elegida y ocultan los demás (sin JS se ven todos);
+   - (v1.6.0) copiar (.copiar con un botón [data-copiar], el id de su <pre>): copia el texto al portapapeles y lo
+     dice en .hecho («Copiado»); si el navegador no deja, lo selecciona y lo dice. Antes, cada recurso traía este
+     script en su plantilla. */
 (function () {
   'use strict';
   var raiz = document.documentElement;
@@ -1262,10 +1558,28 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     var elegida = pestanas.filter(function (p) { return p.getAttribute('aria-selected') === 'true'; })[0] || pestanas[0];
     if (elegida) elegir(elegida);
   });
+
+  // copiar
+  todos('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var pre = document.getElementById(b.getAttribute('data-copiar'));
+      if (!pre) return;
+      var hecho = b.parentNode.querySelector('.hecho');
+      function dijo(t) { if (hecho) hecho.textContent = t; }
+      function seleccionar() {
+        var r = document.createRange(); r.selectNodeContents(pre);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        dijo('Seleccionado: cópialo con Ctrl+C');
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pre.textContent).then(function () { dijo('Copiado'); }, seleccionar);
+      } else { seleccionar(); }
+    });
+  });
 })();
 </script>
-<script data-bv="nucleo/pregunta.js" data-version="1.0.0">
-/* base-visual · núcleo · la pregunta (JS) — v1.0.0 (la 1.0; sin cambios desde la v0.7.0)
+<script data-bv="nucleo/pregunta.js" data-version="1.5.0">
+/* base-visual · núcleo · la pregunta (JS) — v1.5.0 (el contador, por paso)
    Un solo guion para el quiz y el clasificador de los recursos (antes, answer(), classify()
    y pick(), con las respuestas en objetos de JS lejos de cada pregunta). Lee todo del HTML:
    data-correcta en .pregunta, data-valor en cada .alternativa y data-para en cada .retro
@@ -1273,8 +1587,11 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
    Al responder: .respondida, .correcta y .elegida; una etiqueta «Correcta» y, si hace
    falta, otra «Incorrecta»; se muestran las explicaciones que corresponden y un aviso para
    lectores de pantalla. Sin JS, nada se oculta: las explicaciones se ven todas.
-   Opcional en la página: un elemento con data-puntaje (lo llena: «2 de 3 correctas») y un
-   botón con data-reiniciar. */
+   Opcional en cada paso: un elemento con data-puntaje (lo llena: «2 de 5 respondidas ·
+   1 correcta») y un botón con data-reiniciar, que cuentan y reinician las preguntas de su
+   paso (la .seccion; fuera de una, el contenedor más cercano que tenga preguntas).
+   v1.5.0 (exploraciones/2026-10-29-recursos/, paso 5): hasta la 1.4.0 contaban y reiniciaban
+   todas las de la página, y el contador decía «0 de 0 correctas · 8 preguntas». */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
@@ -1322,21 +1639,36 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
     });
     var aviso = p.querySelector('[aria-live]');
     if (aviso) aviso.textContent = valor === correcta ? 'Correcta.' : 'Incorrecta. La correcta es ' + (buena ? letra(buena) : correcta) + '.';
-    puntaje();
+    puntajes();
   }
 
-  function puntaje() {
-    var caja = document.querySelector('[data-puntaje]');
-    if (!caja) return;
-    var hechas = preguntas.filter(function (p) { return p.classList.contains('respondida'); });
-    var bien = hechas.filter(function (p) { var e = p.querySelector('.alternativa.elegida'); return e && e.classList.contains('correcta'); });
-    caja.textContent = bien.length + ' de ' + hechas.length + (hechas.length === 1 ? ' correcta' : ' correctas') + ' · ' + preguntas.length + ' preguntas';
+  // el paso de un contador o de su botón: la .seccion; fuera de una, el contenedor más cercano con preguntas
+  function alcance(el) {
+    var s = el.closest('.seccion');
+    if (s) return s;
+    for (var n = el.parentNode; n && n !== document; n = n.parentNode) {
+      if (n.querySelector('.pregunta[data-correcta]')) return n;
+    }
+    return document;
+  }
+  function delPaso(el) {
+    var a = alcance(el);
+    return preguntas.filter(function (p) { return a === document || a.contains(p); });
   }
 
-  var reiniciar = document.querySelector('[data-reiniciar]');
-  if (reiniciar) {
+  function puntajes() {
+    Array.prototype.slice.call(document.querySelectorAll('[data-puntaje]')).forEach(function (caja) {
+      var suyas = delPaso(caja);
+      var hechas = suyas.filter(function (p) { return p.classList.contains('respondida'); });
+      var bien = hechas.filter(function (p) { var e = p.querySelector('.alternativa.elegida'); return e && e.classList.contains('correcta'); });
+      caja.textContent = hechas.length + ' de ' + suyas.length + (suyas.length === 1 ? ' respondida' : ' respondidas') +
+        (hechas.length ? ' · ' + bien.length + (bien.length === 1 ? ' correcta' : ' correctas') : '');
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('[data-reiniciar]')).forEach(function (reiniciar) {
     reiniciar.addEventListener('click', function () {
-      preguntas.forEach(function (p) {
+      delPaso(reiniciar).forEach(function (p) {
         p.classList.remove('respondida');
         alternativas(p).forEach(function (a) {
           a.classList.remove('correcta', 'elegida');
@@ -1348,10 +1680,10 @@ ol.indice { margin: 0; padding-left: 0; max-width: none; font-size: calc(var(--s
         var aviso = p.querySelector('[aria-live]');
         if (aviso) aviso.textContent = '';
       });
-      puntaje();
+      puntajes();
     });
-  }
-  puntaje();
+  });
+  puntajes();
 })();
 </script>
 </body>

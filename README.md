@@ -31,16 +31,11 @@ Requiere `push` (no solo commit); Pages reconstruye en ~1–2 min.
   (condición de interés, cadena de resultados, supuesto más frágil, pregunta
   de evidencia, checklist final). Fuente en `.qmd`: `../eval/instructivo-entrega-1.qmd`
   (repo privado); este PDF es el renderizado que se publica aquí.
-- **`triangulo-estrategico.html`** — el triángulo estratégico de la política
-  pública (Moore): los tres vértices, casos aplicados y ejercicios de
-  comprensión.
-- **`condicion-de-interes.html`** — la condición de interés según la Directiva
-  del MEF: las tres secciones (descripción, relevancia, indicador), de dónde
-  salen las fuentes y un autochequeo del borrador.
-- **`cadena-desde-la-solucion.html`** — riesgos de construir la cadena causal
-  desde una intervención ya decidida en vez de desde los factores: caso
-  anemia + caso extorsión y sicariato (normas oficiales 2025-2026).
+- **`triangulo-estrategico.html`**, **`condicion-de-interes.html`** y **`cadena-desde-la-solucion.html`** — desde el
+  26-dic-2026 llevan a la guía equivalente de GEP201, para que haya una sola versión que corregir. No se les cambia
+  el nombre: hay enlaces repartidos a los participantes.
 - **`evaluacion-de-impacto.html`** — qué es una evaluación de impacto, desde
   cero: magnitud frente a causa, contrafactual, grupo de comparación y métodos,
   con casos de India y Pakistán, ejercicios y lista de control para la sección 6.
-  Adaptado del recurso de GEP201 (`unidad-4/evaluacion-de-impacto.html`).
+  Adaptado del recurso de GEP201. Se genera desde
+  `../clases/evaluacion-de-impacto.plantilla.html` (repo privado): no se edita aquí.
